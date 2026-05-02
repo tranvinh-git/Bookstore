@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./db.js"></script>
+    <title>Bookstore</title>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">📚 Bookstore</h1>
+            <div class="header-controls">
+                <input type="text" id="searchInput" class="search-input" placeholder="Buch oder Autor suchen...">
+                <select id="genreFilter" class="filter-select">
+                    <option value="">Alle Genres</option>
+                    <option value="Fantasy">Fantasy</option>
+                    <option value="Romantik">Romantik</option>
+                    <option value="Science-Fiction">Science-Fiction</option>
+                </select>
+                <select id="sortSelect" class="filter-select">
+                    <option value="name">Nach Name sortieren</option>
+                    <option value="price-asc">Preis aufsteigend</option>
+                    <option value="price-desc">Preis absteigend</option>
+                    <option value="likes">Nach Likes</option>
+                    <option value="year">Nach Jahr</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="stats">
+                <p>Insgesamt <span id="totalBooks">0</span> Bücher</p>
+            </div>
+            <div class="books-grid" id="booksContainer">
+            </div>
+        </div>
+    </main>
+
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <h2 id="modalTitle"></h2>
+                <p class="modal-author"><strong>Autor:</strong> <span id="modalAuthor"></span></p>
+                <p class="modal-genre"><strong>Genre:</strong> <span id="modalGenre"></span></p>
+                <p class="modal-year"><strong>Veröffentlicht:</strong> <span id="modalYear"></span></p>
+                <p class="modal-price"><strong>Preis:</strong> <span id="modalPrice"></span>€</p>
+                <div class="like-section">
+                    <p><strong>Likes:</strong> <span id="modalLikes">0</span></p>
+                    <button id="likeBtn" class="btn-like-modal">❤️ Like</button>
+                </div>
+                
+                <h3>Bewertungen & Kommentare</h3>
+                <div id="commentsContainer" class="comments-container">
+                </div>
+                
+                <div class="add-comment-section">
+                    <h4>Einen Kommentar hinterlassen</h4>
+                    <input type="text" id="commentName" class="comment-input" placeholder="Dein Name...">
+                    <textarea id="commentText" class="comment-textarea" placeholder="Schreibe einen Kommentar..."></textarea>
+                    <button id="submitComment" class="btn-submit-comment">Kommentar senden</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Bookstore. Alle Rechte vorbehalten.</p>
+    </footer>
+
+    <script src="db.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
